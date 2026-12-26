@@ -1,0 +1,111 @@
+:root {
+    --bg: #1e1e2e;
+    --card: #282a36;
+    --line: #44475a;
+    --text: #f8f8f2;
+    --pink: #ff79c6;
+    --purple: #bd93f9;
+    --green: #50fa7b;
+    --yellow: #f1fa8c;
+    --red: #ff5555;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0 auto;
+    padding: 12px;
+    max-width: 440px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 32px;
+    margin-bottom: 12px;
+}
+
+h1 { margin: 0; color: var(--pink); font-size: 1.4rem; }
+
+.battery {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--line);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+main { display: grid; gap: 12px; }
+
+.card {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 0 4px 10px rgb(0 0 0 / .3);
+}
+
+/* Die genaue Breite setzt app.js auf ein ganzzahliges Vielfaches von 200 Gerätepixeln,
+   sonst entsteht im Dithermuster ein Moiré. */
+canvas {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: #000;
+    image-rendering: pixelated;
+}
+
+progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-top: 10px;
+    accent-color: var(--green);
+}
+
+.status {
+    min-height: 1.3em;
+    margin: 8px 0 10px;
+    text-align: center;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.status.problem { color: var(--yellow); }
+
+.buttons { display: flex; gap: 10px; }
+
+button {
+    flex: 1;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--card);
+    font: bold 15px system-ui, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: default; transform: none; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+.green { background: var(--green); }
+.yellow { background: var(--yellow); }
+.red { background: var(--red); color: var(--text); }
+.plain { width: 100%; background: var(--line); color: var(--text); }
+
+.sliders { display: grid; gap: 12px; }
+.sliders span { display: flex; justify-content: space-between; color: var(--purple); font-size: 12px; font-weight: bold; }
+.sliders output { font-variant-numeric: tabular-nums; }
+
+input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--pink); }

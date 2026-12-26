@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DitherVision 4C</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>DitherVision 4C</h1>
+        <span class="battery" id="battery" hidden></span>
+    </header>
+
+    <main>
+        <section class="card">
+            <canvas id="view" width="200" height="200" role="img" aria-label="Kamerabild in E-Paper-Farben"></canvas>
+
+            <progress id="progress" max="100" value="0" hidden></progress>
+            <p class="status" id="status" role="status">Verbinde…</p>
+
+            <div class="buttons">
+                <button class="green" data-command="photo" disabled>📸 Normal</button>
+                <button class="yellow" data-command="flash" disabled>💡 Blitz</button>
+            </div>
+        </section>
+
+        <section class="card sliders">
+            <label>
+                <span>Helligkeit <output></output></span>
+                <input type="range" name="bright" min="-100" max="100" value="0">
+            </label>
+            <label>
+                <span>Rot Bias <output></output></span>
+                <input type="range" name="red" min="-100" max="100" value="0">
+            </label>
+            <label>
+                <span>Gelb Bias <output></output></span>
+                <input type="range" name="yellow" min="-100" max="100" value="0">
+            </label>
+            <label>
+                <span>Dithering <output></output></span>
+                <input type="range" name="dither" min="0" max="100" value="100">
+            </label>
+            <label>
+                <span>Crop X <output></output></span>
+                <input type="range" name="x" min="0" max="100" value="50">
+            </label>
+            <label>
+                <span>Crop Y <output></output></span>
+                <input type="range" name="y" min="0" max="100" value="50">
+            </label>
+            <button class="plain" data-command="reset" disabled>Standardwerte</button>
+        </section>
+
+        <button class="red" data-command="sleep" disabled>🌙 Deep Sleep</button>
+    </main>
+</body>
+</html>
